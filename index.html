@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Controle de Aulas Práticas – Categoria B</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>🚗 Controle de Aulas Práticas</h1>
+  <p>Categoria B • Realidade de Rua</p>
+</header>
+
+<section class="painel">
+  <h2>👤 Aluno</h2>
+  <select id="alunoSelect"></select>
+  <input type="text" id="novoAluno" placeholder="Nome do aluno">
+  <button onclick="adicionarAluno()">Cadastrar Aluno</button>
+</section>
+
+<section class="painel">
+  <h2>📚 Aula</h2>
+  <button onclick="iniciarAula()">▶ Iniciar Aula</button>
+  <button onclick="mostrarProgresso()">📊 Ver Progresso do Aluno</button>
+</section>
+
+<section class="painel">
+  <h2>💾 Dados</h2>
+  <button onclick="salvarJSON()">Salvar dados (JSON)</button>
+  <input type="file" onchange="carregarJSON()">
+</section>
+
+<section id="conteudo" class="painel oculto">
+  <h2 id="tituloAula"></h2>
+  <div id="checklist"></div>
+  <button onclick="concluirAula()">✔ Concluir Aula</button>
+</section>
+
+<section id="painelProgresso" class="painel oculto">
+  <h2>📊 Progresso do Aluno</h2>
+  <div id="listaProgresso"></div>
+
+  <div class="barra-container">
+    <div id="barra"></div>
+  </div>
+  <p id="percentual"></p>
+
+  <button onclick="fecharProgresso()">Fechar</button>
+</section>
+
+<footer>
+  🚦 Sistema Profissional de Controle de Aulas Práticas
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
