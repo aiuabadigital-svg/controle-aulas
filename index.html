@@ -2,57 +2,136 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <title>Controle de Aulas Práticas – Categoria B</title>
+  <title>Controle de Aulas Práticas</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0A2540">
+
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link
+    href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css"
+    rel="stylesheet"
+  >
+
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-<header>
-  <h1>🚗 Controle de Aulas Práticas</h1>
-  <p>Categoria B • Realidade de Rua</p>
+<header class="topo">
+  <img src="logo.png" class="logo">
+  <span class="titulo">Controle de Aulas Práticas</span>
 </header>
 
-<section class="painel">
-  <h2>👤 Aluno</h2>
-  <select id="alunoSelect"></select>
-  <input type="text" id="novoAluno" placeholder="Nome do aluno">
-  <button onclick="adicionarAluno()">Cadastrar Aluno</button>
-</section>
+<main class="container">
 
-<section class="painel">
-  <h2>📚 Aula</h2>
-  <button onclick="iniciarAula()">▶ Iniciar Aula</button>
-  <button onclick="mostrarProgresso()">📊 Ver Progresso do Aluno</button>
-</section>
+  <!-- ALUNO -->
+  <div class="card">
+    <div class="card-content">
+      <span class="card-title">Aluno</span>
 
-<section class="painel">
-  <h2>💾 Dados</h2>
-  <button onclick="salvarJSON()">Salvar dados (JSON)</button>
-  <input type="file" onchange="carregarJSON()">
-</section>
+      <div class="row">
+        <div class="input-field col s12 m8">
+          <input id="nomeAluno" type="text">
+          <label>Nome do aluno</label>
+        </div>
+        <div class="col s12 m4">
+          <button class="btn btn-primary full" onclick="cadastrarAluno()">
+            <i class="material-icons left">person_add</i>Cadastrar
+          </button>
+        </div>
+      </div>
 
-<section id="conteudo" class="painel oculto">
-  <h2 id="tituloAula"></h2>
-  <div id="checklist"></div>
-  <button onclick="concluirAula()">✔ Concluir Aula</button>
-</section>
-
-<section id="painelProgresso" class="painel oculto">
-  <h2>📊 Progresso do Aluno</h2>
-  <div id="listaProgresso"></div>
-
-  <div class="barra-container">
-    <div id="barra"></div>
+      <div class="input-field">
+        <select id="listaAlunos" onchange="selecionarAluno()"></select>
+        <label>Alunos cadastrados</label>
+      </div>
+    </div>
   </div>
-  <p id="percentual"></p>
 
-  <button onclick="fecharProgresso()">Fechar</button>
-</section>
+  <!-- AULA -->
+  <div class="card">
+    <div class="card-content">
+      <span class="card-title">Aula</span>
 
-<footer>
-  🚦 Sistema Profissional de Controle de Aulas Práticas
-</footer>
+      <p>
+        <label>
+          <input name="tipoAula" type="radio" value="1" checked>
+          <span>Aula Simples</span>
+        </label>
+      </p>
+      <p>
+        <label>
+          <input name="tipoAula" type="radio" value="2">
+          <span>Aula Dupla</span>
+        </label>
+      </p>
 
-<script src="script.js"></script>
+      <button class="btn btn-primary full" onclick="iniciarAula()">
+        <i class="material-icons left">play_arrow</i>Iniciar Aula
+      </button>
+    </div>
+  </div>
+
+  <!-- CONTEÚDO -->
+  <div class="card">
+    <div class="card-content">
+      <span class="card-title">Conteúdo</span>
+      <div id="conteudo"></div>
+
+      <button class="btn btn-primary full" onclick="salvarAulaParcial()">
+        <i class="material-icons left">save</i>Salvar Aula
+      </button>
+    </div>
+  </div>
+
+  <!-- PROGRESSO -->
+  <div class="card">
+    <div class="card-content">
+      <span class="card-title">Progresso</span>
+
+      <div class="progress progress-grosso">
+        <div id="barra" class="determinate" style="width:0%"></div>
+      </div>
+
+      <p id="progressoTexto">Nenhum aluno selecionado</p>
+    </div>
+  </div>
+
+  <!-- BACKUP -->
+  <div class="card">
+    <div class="card-content">
+      <span class="card-title">Aulas</span>
+
+      <div class="row">
+        <div class="col s12 m6">
+          <button class="btn btn-primary full" onclick="salvarAulas()">
+            <i class="material-icons left">cloud_download</i>Salvar Aulas
+          </button>
+        </div>
+
+        <div class="col s12 m6">
+          <button class="btn btn-primary full" onclick="abrirArquivo()">
+            <i class="material-icons left">cloud_upload</i>Carregar Aulas
+          </button>
+        </div>
+      </div>
+
+      <input type="file" id="arquivoJson" accept=".json" hidden>
+    </div>
+  </div>
+
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+<script src="app.js"></script>
+
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('service-worker.js');
+  }
+</script>
+
 </body>
 </html>
